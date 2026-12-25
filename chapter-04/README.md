@@ -2,9 +2,7 @@
 
 [All chapters](../README.md)
 
-Use Docker Compose v2 and JDK 17. Use a separate shell. The deadline example temporarily pauses the disposable kafka-v2-deadline broker on port 19297. If interrupted, run `docker compose unpause kafka`.
-
-## Setup
+[Lab source](../starter/lab/)
 
 ```bash
 cd starter/lab
@@ -13,26 +11,20 @@ docker compose up -d --wait
 bash ../prepare-client.sh
 ```
 
-## Read a confirmed write
+## 04A
 
 ```bash
 ./send-result.sh --case confirmed
 ```
 
-## Read a broker rejection
+## 04B
 
 ```bash
 ./send-result.sh --case rejected
 ```
 
-## Read a delivery timeout
+## 04C
 
 ```bash
 ./send-result.sh --case deadline
 ```
-
-## What to check
-
-Compare CONFIRMED, REJECTED and DEADLINE. A timeout alone leaves the outcome uncertain.
-
-Stop this lab with `docker compose down` in the same shell. This retains the data volume.

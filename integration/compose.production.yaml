@@ -1,0 +1,67 @@
+services:
+  annex:
+    image: apache/kafka:4.2.0
+    environment:
+      CLUSTER_ID: dAOQwsKRRvaRDV4JDU0W0Q
+      KAFKA_NODE_ID: 2
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 2@annex:29093
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:29093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://annex:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_HEAP_OPTS: -Xms192m -Xmx384m
+  secure-meter:
+    image: apache/kafka:4.2.0
+    environment:
+      CLUSTER_ID: Cyhnh3ADRqOR3maRMI-92Q
+      KAFKA_NODE_ID: 3
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 3@secure-meter:29093
+      KAFKA_LISTENERS: SASL_PLAINTEXT://0.0.0.0:9094,CONTROLLER://0.0.0.0:29093
+      KAFKA_ADVERTISED_LISTENERS: SASL_PLAINTEXT://secure-meter:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: SASL_PLAINTEXT:SASL_PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: SASL_PLAINTEXT
+      KAFKA_OPTS: "-Djava.security.auth.login.config=/lesson/server-jaas.conf"
+      KAFKA_SASL_ENABLED_MECHANISMS: PLAIN
+      KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: PLAIN
+      KAFKA_AUTHORIZER_CLASS_NAME: org.apache.kafka.metadata.authorizer.StandardAuthorizer
+      KAFKA_SUPER_USERS: "User:ANONYMOUS;User:admin"
+      KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND: "false"
+      KAFKA_LISTENER_NAME_SASL__PLAINTEXT_PLAIN_SASL_JAAS_CONFIG: 'org.apache.kafka.common.security.plain.PlainLoginModule required username="admin" password="local-admin-fixture-a8" user_admin="local-admin-fixture-a8" user_meter_reader="local-reader-fixture-p9";'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_HEAP_OPTS: -Xms192m -Xmx384m
+    volumes:
+      - ./local:/lesson:ro
+  return-connect:
+    ports:
+      - "127.0.0.1:18083:8083"
+    image: apache/kafka:4.2.0
+    entrypoint: ["/bin/bash","-ec"]
+    command: ["mkdir -p /tmp/returns-plugins && cp /opt/kafka/libs/connect-file-4.2.0.jar /tmp/returns-plugins/ && exec /opt/kafka/bin/connect-standalone.sh /lesson/connect.properties"]
+    environment:
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx320m
+    volumes:
+      - ./local:/lesson:ro
+    depends_on:
+      - broker
+  rail-mirror:
+    image: apache/kafka:4.2.0
+    entrypoint: ["/bin/bash","-ec"]
+    command: ["exec /opt/kafka/bin/connect-mirror-maker.sh /lesson/mirror.properties"]
+    environment:
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx384m
+    volumes:
+      - ./local:/lesson:ro
+    depends_on:
+      - broker
+      - annex

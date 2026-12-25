@@ -1,0 +1,6 @@
+{"type":"record","name":"ColdRoomReading","fields":[
+  {"name":"reading_id","type":"string"},
+  {"name":"room","type":"string"},
+  {"name":"temp_c","type":"double"},
+  {"name":"calibrated","type":"boolean","default":false}
+]}

@@ -7,3 +7,9 @@ target/
 .env
 *.pem
 *.key
+.tls-runtime/
+*.p12
+vendor/
+evidence/
+connect-data/
+scratch/

@@ -1,0 +1,13 @@
+{
+  "name":"library-file",
+  "config":{
+    "connector.class":"org.apache.kafka.connect.file.FileStreamSinkConnector",
+    "tasks.max":"1",
+    "topics":"library-returns",
+    "file":"/tmp/returned-books.jsonl",
+    "errors.tolerance":"all",
+    "errors.deadletterqueue.topic.name":"library-returns-invalid",
+    "errors.deadletterqueue.topic.replication.factor":"1",
+    "errors.deadletterqueue.context.headers.enable":"true"
+  }
+}
