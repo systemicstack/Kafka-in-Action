@@ -2,10 +2,10 @@
 
 [All chapters](../README.md)
 
-[Lab source](../chapter-05/)
+[Lab source](../Chapter5%20-%20Consumer%20Groups%2C%20Rebalances%2C%20and%20Offsets/)
 
 ```bash
-cd chapter-05
+cd 'Chapter5 - Consumer Groups, Rebalances, and Offsets'
 bash setup-demo.sh
 python3 -u run_demo.py
 bash offset-reset-demo.sh

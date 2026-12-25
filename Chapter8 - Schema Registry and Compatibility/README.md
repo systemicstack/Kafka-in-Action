@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-[Lab source](../chapter-08/lab/)
+[Lab source](../Chapter8%20-%20Schema%20Registry%20and%20Compatibility/lab/)
 
 ```bash
 python3 -m venv .venv
@@ -15,11 +15,11 @@ docker compose -f workbench/compose.yaml --profile registry up -d
 ## 08-10, 08-13, 08-19
 
 ```bash
-python chapter-08/lab/evolution.py
+python 'Chapter8 - Schema Registry and Compatibility'/lab/evolution.py
 ```
 
 ## 08-16
 
 ```bash
-python chapter-08/lab/rollout_directions.py
+python 'Chapter8 - Schema Registry and Compatibility'/lab/rollout_directions.py
 ```

@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-[Lab source](../chapter-12/lab/)
+[Lab source](../Chapter12%20-%20Kafka%20Streams%20vs.%20ksqlDB/lab/)
 
 ```bash
 python3 -m venv .venv
@@ -17,5 +17,5 @@ mvn -q -f workbench/streams/pom.xml package dependency:build-classpath -Dmdep.ou
 ## 12-05, 12-08, 12-14, 12-23
 
 ```bash
-python chapter-12/lab/compare_paths.py
+python 'Chapter12 - Kafka Streams vs. ksqlDB'/lab/compare_paths.py
 ```

@@ -1,8 +1,8 @@
-# 10 · What Kafka Streams Does
+# 11 · Stateful Stream Processing and Time Windows
 
 [All chapters](../README.md)
 
-[Lab source](../chapter-10/lab/)
+[Lab source](../Chapter11%20-%20Stateful%20Stream%20Processing%20and%20Time%20Windows/lab/)
 
 ```bash
 python3 -m venv .venv
@@ -13,14 +13,14 @@ docker compose -f workbench/compose.yaml up -d
 mvn -q -f workbench/streams/pom.xml package dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
 ```
 
-## 10-10, 10-16, 10-19, 10-25
+## 11-13, 11-16, 11-22
 
 ```bash
-python chapter-10/lab/streams_live.py
+python 'Chapter11 - Stateful Stream Processing and Time Windows'/lab/windows_live.py
 ```
 
-## 10-22
+## 11-19
 
 ```bash
-python chapter-10/lab/streams_live.py --independent-reader
+python 'Chapter11 - Stateful Stream Processing and Time Windows'/lab/state_restore.py
 ```

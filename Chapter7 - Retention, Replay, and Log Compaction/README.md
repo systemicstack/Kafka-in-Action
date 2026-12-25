@@ -2,7 +2,7 @@
 
 [All chapters](../README.md)
 
-[Lab source](../chapter-07/lab/)
+[Lab source](../Chapter7%20-%20Retention%2C%20Replay%2C%20and%20Log%20Compaction/lab/)
 
 ```bash
 python3 -m venv .venv
@@ -15,11 +15,11 @@ docker compose -f workbench/compose.yaml up -d
 ## 07-04, 07-07, 07-16, 07-19
 
 ```bash
-python chapter-07/lab/replay.py
+python 'Chapter7 - Retention, Replay, and Log Compaction'/lab/replay.py
 ```
 
 ## 07-13, 07-22
 
 ```bash
-python chapter-07/lab/compaction.py
+python 'Chapter7 - Retention, Replay, and Log Compaction'/lab/compaction.py
 ```
