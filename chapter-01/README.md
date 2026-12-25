@@ -6,6 +6,7 @@
 
 ```bash
 cd starter/lab
+chmod +x ./*.sh
 ```
 
 ## 01A

@@ -6,6 +6,7 @@
 
 ```bash
 cd starter/lab
+chmod +x ./*.sh
 export V2_CAPTURE_PORT=19297 COMPOSE_PROJECT_NAME=kafka-v2-deadline V2_REHEARSE=1
 docker compose up -d --wait
 bash ../prepare-client.sh

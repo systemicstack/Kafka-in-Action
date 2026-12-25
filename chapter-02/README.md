@@ -6,6 +6,7 @@
 
 ```bash
 cd starter/lab
+chmod +x ./*.sh
 docker compose up -d --wait
 bash ../prepare-client.sh
 ./run-fixture.sh seed orders
